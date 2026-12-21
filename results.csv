@@ -1,0 +1,9 @@
+scheme,quorum,threshold,total_guardians,sig_item_bytes,total_sig_bytes,est_tx_wire_bytes,per_sig_cu,total_quorum_cu,cu_pct_of_1_4m,tx_count_legacy_1232,tx_count_txv2_8k,tx_count_txv2_12k,single_tx_12k_feasible,syscalls_required
+"WOTS+ / Merkle (FIPS 205 width)","Pyth 3-of-5",3,5,658,1974,2318,61931,185793,13.27,4,1,1,true,"Stock sol_sha256 (0 custom)"
+"Falcon-512 (NIST FN-DSA)","Pyth 3-of-5",3,5,666,1998,2345,180258,540774,38.63,4,1,1,true,"Pure sBPF v3 (0 custom)"
+"ML-DSA-44 Prepared PDA (FIPS 204)","Pyth 3-of-5",3,5,2420,7260,7687,267210,801340,57.24,0,1,1,true,"Pure sBPF v3 + 20.5 KB PDA/guardian"
+"ML-DSA-44 Stateless (FIPS 204)","Pyth 3-of-5",3,5,2420,7260,11540,1277217,3831651,273.69,0,4,4,false,"Pure sBPF v3 (exceeds 1.4M CU)"
+"WOTS+ / Merkle (FIPS 205 width)","Wormhole 13-of-19",13,19,658,8554,8904,49442,642757,45.91,14,2,1,true,"Stock sol_sha256 (0 custom)"
+"Falcon-512 (NIST FN-DSA)","Wormhole 13-of-19",13,19,666,8658,9021,180258,2343354,167.38,14,3,2,false,"Pure sBPF v3 (2 txs due to 1.4M CU cap)"
+"ML-DSA-44 Prepared PDA (FIPS 204)","Wormhole 13-of-19",13,19,2420,31460,31824,267210,3473730,248.12,0,5,4,false,"Pure sBPF v3 + 20.5 KB PDA/guardian (390 KB rent)"
+"ML-DSA-44 Stateless (FIPS 204)","Wormhole 13-of-19",13,19,2420,31460,48867,1277217,16603821,1185.99,0,14,14,false,"Pure sBPF v3 (16.6M CU total)"

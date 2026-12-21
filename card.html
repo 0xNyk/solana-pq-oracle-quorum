@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1200px;
+    height: 675px;
+    overflow: hidden;
+    background: #05070B;
+    color: #F4F7FA;
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .frame {
+    position: relative;
+    width: 1200px;
+    height: 675px;
+    padding: 28px 38px 22px 38px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background:
+      radial-gradient(660px 320px at 88% 8%, rgba(0, 255, 163, 0.13), transparent 70%),
+      radial-gradient(520px 260px at 10% 95%, rgba(0, 209, 255, 0.08), transparent 70%),
+      #05070B;
+  }
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 18px;
+  }
+  .eyebrow {
+    font-family: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #00FFA3;
+    margin-bottom: 5px;
+  }
+  h1 {
+    font-size: 29px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.12;
+    color: #FFFFFF;
+  }
+  .subtitle {
+    margin-top: 5px;
+    font-size: 13.5px;
+    color: #9AA7B8;
+  }
+  .badge-col {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  .pill {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 999px;
+    border: 1px solid rgba(0, 255, 163, 0.45);
+    background: rgba(0, 255, 163, 0.11);
+    color: #00FFA3;
+    white-space: nowrap;
+  }
+  .pill.blue {
+    border-color: rgba(0, 209, 255, 0.35);
+    background: rgba(0, 209, 255, 0.08);
+    color: #6CE5FF;
+  }
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-top: 10px;
+  }
+  .kpi {
+    background: rgba(15, 21, 32, 0.9);
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    border-radius: 10px;
+    padding: 11px 14px;
+  }
+  .kpi.accent {
+    border-color: rgba(0, 255, 163, 0.42);
+    background: linear-gradient(180deg, rgba(0, 255, 163, 0.09), rgba(15, 21, 32, 0.92));
+  }
+  .kpi-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #8C9BB0;
+    margin-bottom: 4px;
+  }
+  .kpi-val {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 21px;
+    font-weight: 800;
+    color: #FFFFFF;
+  }
+  .kpi.accent .kpi-val { color: #00FFA3; }
+  .kpi-sub {
+    font-size: 11px;
+    color: #9AA7B8;
+    margin-top: 2px;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 12px;
+    flex: 1;
+  }
+  .panel {
+    background: rgba(12, 17, 27, 0.92);
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .panel-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 10px;
+  }
+  .panel-title h2 {
+    font-size: 15px;
+    font-weight: 700;
+    color: #F8FAFC;
+  }
+  .panel-title span {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px;
+    color: #7D8DA3;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+  th {
+    text-align: left;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #7D8DA3;
+    padding: 0 6px 7px 6px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+  }
+  th.num, td.num { text-align: right; }
+  td {
+    padding: 8px 6px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+    color: #D8E1EC;
+    vertical-align: middle;
+  }
+  tr.win td {
+    background: rgba(0, 255, 163, 0.07);
+    color: #FFFFFF;
+    font-weight: 600;
+  }
+  tr.win td.scheme { color: #00FFA3; }
+  .mono {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  .tag-ok {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 5px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 10.5px;
+    font-weight: 700;
+    background: rgba(0, 255, 163, 0.16);
+    color: #00FFA3;
+  }
+  .tag-warn {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 5px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 10.5px;
+    font-weight: 700;
+    background: rgba(250, 204, 21, 0.15);
+    color: #FACC15;
+  }
+  .tag-no {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 5px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 10.5px;
+    font-weight: 700;
+    background: rgba(248, 113, 113, 0.16);
+    color: #F87171;
+  }
+  .bar-wrap {
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(148, 163, 184, 0.12);
+    font-size: 11.5px;
+    color: #9AA7B8;
+    line-height: 1.4;
+  }
+  .bar-wrap strong { color: #E2E8F0; }
+  .footer {
+    margin-top: 10px;
+    padding-top: 9px;
+    border-top: 1px solid rgba(148, 163, 184, 0.14);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px;
+    color: #7D8DA3;
+  }
+  .footer strong { color: #CBD5E1; }
+</style>
+</head>
+<body>
+<div class="frame">
+  <div class="header">
+    <div>
+      <div class="eyebrow">LIVE ON SOLANA EDGENET | PROGRAM 4y3GedtT...XGSK | 17 CONFIRMED TXS</div>
+      <h1>Solving the 0 / 17 Post-Quantum Oracle Gap on Solana</h1>
+      <div class="subtitle">Live Pinocchio no_std WOTS+ / Merkle verifier (stock sol_sha256, 38.5 KB ELF) vs Falcon-512 &amp; ML-DSA-44</div>
+    </div>
+    <div class="badge-col">
+      <div class="pill">LIVE EDGENET VERIFIED (SLOTS 1.683M)</div>
+      <div class="pill blue">17 MOLLUSK TESTS + 8 LEAN 4 PROOFS</div>
+    </div>
+  </div>
+
+  <div class="kpi-row">
+    <div class="kpi accent">
+      <div class="kpi-label">Live Pyth 3-of-5 (1x TxV2)</div>
+      <div class="kpi-val">153,672 CU</div>
+      <div class="kpi-sub">11.0% cap | 2,331 B | slot 1,683,893</div>
+    </div>
+    <div class="kpi accent">
+      <div class="kpi-label">Live Wormhole 13-of-19</div>
+      <div class="kpi-val">50,645 CU / chunk</div>
+      <div class="kpi-sub">1,008 B legacy x13 + 9,827 CU finalize</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">13-of-19 Single 12K TxV2</div>
+      <div class="kpi-val">584,048 CU</div>
+      <div class="kpi-sub">41.7% cap | 8,904 B wire (SBPF v3)</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">SBPF v3 ELF + Syscalls</div>
+      <div class="kpi-val">38,536 B / 0 custom</div>
+      <div class="kpi-sub">Stock sol_sha256 | 0 sorry Lean 4</div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="panel">
+      <div>
+        <div class="panel-title">
+          <h2>Pyth-Style 3-of-5 Price Quorum</h2>
+          <span>Confirmed live via TxV2</span>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Scheme</th>
+              <th class="num">Wire (1 tx)</th>
+              <th class="num">Total CU</th>
+              <th class="num">1.4M Cap</th>
+              <th class="num">12K TxV2</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="win">
+              <td class="scheme">WOTS+ / Merkle (Live)</td>
+              <td class="num mono">2,331 B</td>
+              <td class="num mono">153,672</td>
+              <td class="num mono">11.0%</td>
+              <td class="num"><span class="tag-ok">1 TX</span></td>
+            </tr>
+            <tr>
+              <td>Falcon-512 (p50)</td>
+              <td class="num mono">2,345 B</td>
+              <td class="num mono">540,774</td>
+              <td class="num mono">38.6%</td>
+              <td class="num"><span class="tag-ok">1 TX</span></td>
+            </tr>
+            <tr>
+              <td>ML-DSA-44 Prep (Live)</td>
+              <td class="num mono">7,687 B</td>
+              <td class="num mono">801,340</td>
+              <td class="num mono">57.2%</td>
+              <td class="num"><span class="tag-ok">1 TX</span></td>
+            </tr>
+            <tr>
+              <td>ML-DSA-44 Raw (Live)</td>
+              <td class="num mono">11,540 B</td>
+              <td class="num mono">3,831,651</td>
+              <td class="num mono">273.7%</td>
+              <td class="num"><span class="tag-no">4 TXS</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="bar-wrap">
+        <strong>Live Edgenet proof:</strong> 2,318 B legacy tx rejected at 1,232 B cap; identical Pyth 3-of-5 update confirmed in 1 TxV2 (2,331 B, 153,672 CU) with PriceFeedState PDA verified on-chain.
+      </div>
+    </div>
+
+    <div class="panel">
+      <div>
+        <div class="panel-title">
+          <h2>Wormhole-Style 13-of-19 VAA Quorum</h2>
+          <span>Confirmed live via 14 legacy txs</span>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Scheme</th>
+              <th class="num">Wire (1 tx)</th>
+              <th class="num">Total CU</th>
+              <th class="num">1.4M Cap</th>
+              <th class="num">12K TxV2</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="win">
+              <td class="scheme">WOTS+ / Merkle</td>
+              <td class="num mono">8,904 B</td>
+              <td class="num mono">584,048</td>
+              <td class="num mono">41.7%</td>
+              <td class="num"><span class="tag-ok">1 TX</span></td>
+            </tr>
+            <tr>
+              <td>Falcon-512 (p50)</td>
+              <td class="num mono">9,021 B</td>
+              <td class="num mono">2,343,354</td>
+              <td class="num mono">167.4%</td>
+              <td class="num"><span class="tag-warn">2 TXS</span></td>
+            </tr>
+            <tr>
+              <td>ML-DSA-44 Prep</td>
+              <td class="num mono">31,824 B</td>
+              <td class="num mono">3,473,730</td>
+              <td class="num mono">248.1%</td>
+              <td class="num"><span class="tag-no">4 TXS</span></td>
+            </tr>
+            <tr>
+              <td>ML-DSA-44 Raw</td>
+              <td class="num mono">48,867 B</td>
+              <td class="num mono">16,603,821</td>
+              <td class="num mono">1,186%</td>
+              <td class="num"><span class="tag-no">14 TXS</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="bar-wrap">
+        <strong>Why WOTS+ wins today:</strong> Only scheme fitting 13-of-19 in 1x 12 KiB TxV2 under 1.4M CU (0 custom syscalls), and already verified live on Edgenet via 14x 1,008 B legacy txs (669,361 CU total).
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div><strong>Receipts:</strong> Live Edgenet (4y3GedtT...XGSK) | vector-falcon512 (180.3k CU) | Edgenet ML-DSA-44 (267.2k CU) | pqtracker.xyz (0/17)</div>
+    <div><strong>pq.vardek.xyz</strong> | @nykdotdev</div>
+  </div>
+</div>
+</body>
+</html>

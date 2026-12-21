@@ -1,0 +1,9 @@
+[package]
+name = "solana-pq-oracle-quorum-interface"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+
+[dependencies]
+solana-hash = { workspace = true }
+solana-sha256-hasher = { workspace = true }
