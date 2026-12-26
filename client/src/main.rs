@@ -266,7 +266,12 @@ fn main() {
     let payer_path =
         env::var("EDGENET_PAYER_KEYPAIR").expect("Set EDGENET_PAYER_KEYPAIR env var");
     let out_path = env::var("EDGENET_RECEIPTS_OUT")
-        .unwrap_or_else(|_| "/workspace/solana-pq-oracle-quorum/edgenet_receipts.json".to_string());
+        .unwrap_or_else(|_| {
+            std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+                .join("../edgenet_receipts.json")
+                .to_string_lossy()
+                .into_owned()
+        });
     let txv2_ix_out = env::var("TXV2_IX_OUT")
         .unwrap_or_else(|_| "/tmp/pyth_3of5_txv2_ix.json".to_string());
 
