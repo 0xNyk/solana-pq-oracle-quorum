@@ -7,13 +7,14 @@ import {
   TransactionV2,
 } from "@solana/web3.js";
 import * as fs from "node:fs";
+import { fileURLToPath } from "node:url";
 
 const RPC = process.env.EDGENET_RPC_URL || "https://edgenet.solana.com";
 const PAYER_PATH = process.env.EDGENET_PAYER_KEYPAIR;
 const IX_PATH = process.env.TXV2_IX_OUT || "/tmp/pyth_3of5_txv2_ix.json";
 const RECEIPTS_PATH =
   process.env.EDGENET_RECEIPTS_OUT ||
-  "/workspace/solana-pq-oracle-quorum/edgenet_receipts.json";
+  fileURLToPath(new URL("../edgenet_receipts.json", import.meta.url));
 
 if (!PAYER_PATH) throw new Error("Set EDGENET_PAYER_KEYPAIR");
 
